@@ -1,0 +1,40 @@
+{
+  "name": "dotnetspa-comparison",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --max-warnings 0 frontend DotnetSpa.AngularClient/src DotnetSpa.ReactClient/app DotnetSpa.SvelteClient/src DotnetSpa.Vue3Client/src",
+    "lint:angular": "eslint --max-warnings 0 frontend DotnetSpa.AngularClient/src",
+    "lint:react": "eslint --max-warnings 0 frontend DotnetSpa.ReactClient/app",
+    "lint:svelte": "eslint --max-warnings 0 frontend DotnetSpa.SvelteClient/src",
+    "lint:vue": "eslint --max-warnings 0 frontend DotnetSpa.Vue3Client/src",
+    "check": "npm run check --prefix DotnetSpa.AngularClient && npm run check --prefix DotnetSpa.ReactClient && npm run check --prefix DotnetSpa.SvelteClient && npm run check --prefix DotnetSpa.Vue3Client",
+    "build": "npm run build --prefix DotnetSpa.AngularClient && npm run build --prefix DotnetSpa.ReactClient && npm run build --prefix DotnetSpa.SvelteClient && npm run build --prefix DotnetSpa.Vue3Client",
+    "test": "playwright test",
+    "test:angular": "playwright test --project angular",
+    "test:react": "playwright test --project react",
+    "test:svelte": "playwright test --project svelte",
+    "test:vue": "playwright test --project vue",
+    "test:live": "playwright test --grep @live"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-svelte": "^3.24.1",
+    "eslint-plugin-vue": "^10.12.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.58.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}

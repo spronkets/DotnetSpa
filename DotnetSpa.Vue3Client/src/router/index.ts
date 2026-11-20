@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -10,7 +10,7 @@ const router = createRouter({
     {
       path: '/dashboard',
       name: 'dashboard',
-      component: () => import('@/views/dashboard.vue'),
+      component: () => import('@/views/Dashboard.vue'),
     },
     {
       path: '/vuex-dashboard',
@@ -23,6 +23,6 @@ const router = createRouter({
       component: () => import('../views/not-found.vue'),
     },
   ],
-})
+});
 
-export default router
+export default router;

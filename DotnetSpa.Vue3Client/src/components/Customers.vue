@@ -2,18 +2,20 @@
   <div class="customers">
     <p v-if="loading">Getting Customers...</p>
     <table v-else-if="customers.length > 0">
-      <caption>Customers</caption>
+      <caption>
+        Customers
+      </caption>
       <tr class="table-header">
         <td>Id</td>
         <td>First Name</td>
         <td>Last Name</td>
-        <td></td>
+        <td />
       </tr>
       <tr
         v-for="customer in customers"
         :key="customer.id"
-        @click="() => onCustomerSelect(customer)"
         :class="{ selected: customer.id === selectedCustomerId }"
+        @click="() => onCustomerSelect(customer)"
       >
         <td>{{ customer.id }}</td>
         <td>{{ customer.firstName }}</td>
@@ -33,38 +35,37 @@
 </template>
 
 <script setup lang="ts">
-import EditCustomer from '@/components/edit-customer.vue'
-import type { Customer } from '@/models/customer'
+import EditCustomer from '@/components/edit-customer.vue';
+import type { Customer } from '@/models/customer';
 
-const props = defineProps<{
-  loading: boolean
-  customers: Customer[]
-  selectedCustomerId: number | undefined
-}>()
+defineProps<{
+  loading: boolean;
+  customers: Customer[];
+  selectedCustomerId: number | undefined;
+}>();
 
 const emit = defineEmits<{
-  (e: 'select', customer: Customer): void
-  (e: 'update', customer: Customer): void
-  (e: 'delete', id: number): void
-  (e: 'cancel'): void
-}>()
+  (e: 'select', customer: Customer): void;
+  (e: 'update', customer: Customer): void;
+  (e: 'delete', id: number): void;
+  (e: 'cancel'): void;
+}>();
 
 const onCustomerSelect = (customer: Customer) => {
-  emit('select', customer)
-}
-
+  emit('select', customer);
+};
 
 const onCustomerUpdate = (customer: Customer) => {
-  emit('update', customer)
-}
+  emit('update', customer);
+};
 
 const onCustomerDelete = (id: number) => {
-  emit('delete', id)
-}
+  emit('delete', id);
+};
 
 const onCustomerCancel = () => {
-  emit('cancel')
-}
+  emit('cancel');
+};
 </script>
 
 <style lang="scss" scoped>

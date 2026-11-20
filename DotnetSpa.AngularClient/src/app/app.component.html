@@ -1,20 +1,7 @@
-<div id="app">
-  <header>
-    <div class="site-name">
-      <a routerLink="/" routerLinkActive="active">DotnetSpa</a>
-    </div>
-  </header>
-  <nav>
-    <ul>
-      <li>
-        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      </li>
-    </ul>
+<header class="site-header">
+  <nav aria-label="Main">
+    <a class="site-brand" routerLink="/">DotnetSpa</a>
+    <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">Dashboard</a>
   </nav>
-  <main>
-    <router-outlet></router-outlet>
-  </main>
-  <footer>
-    <span>Angular Client by Kody Crossman</span>
-  </footer>
-</div>
+</header>
+<main class="site-main"><router-outlet /></main>

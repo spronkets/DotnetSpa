@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  clients:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - run: |
+          npm ci
+          for client in DotnetSpa.*Client; do
+            npm --prefix "$client" ci
+          done
+      - name: Lint each client
+        run: |
+          for client in DotnetSpa.*Client; do
+            npm --prefix "$client" run lint
+          done
+      - name: Type-check each client
+        run: |
+          for client in DotnetSpa.*Client; do
+            npm --prefix "$client" run check
+          done
+      - name: Build each client
+        run: |
+          for client in DotnetSpa.*Client; do
+            npm --prefix "$client" run build
+          done
+      - name: Run Angular unit tests
+        run: npm run test:unit --prefix DotnetSpa.AngularClient
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Test each client
+        run: |
+          for client in DotnetSpa.*Client; do
+            npm --prefix "$client" test
+          done

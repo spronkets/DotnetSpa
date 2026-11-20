@@ -1,15 +1,13 @@
-import { Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
-import { Observable } from "rxjs";
-import type { Customer, MergeCustomer } from "../models";
+import { inject, Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import type { Customer, MergeCustomer } from '../models';
 
-@Injectable({
-  providedIn: "root",
-})
+@Service()
 export class CustomersService {
-  private baseUrl: string = "https://localhost:44314/api";
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private baseUrl: string = 'https://localhost:44314/api';
 
   getCustomers(): Observable<Customer[]> {
     return this.http.get<Customer[]>(`${this.baseUrl}/customers`);

@@ -1,15 +1,19 @@
-<table *ngIf="orders && orders.length > 0; else noOrders">
-  <caption>Orders</caption>
-  <tr class="table-header">
-    <td>Id</td>
-    <td>Total Price</td>
-  </tr>
-  <tr *ngFor="let order of orders">
-    <td>{{order.id}}</td>
-    <td>{{order.totalPrice}}</td>
-  </tr>
-</table>
-
-<ng-template #noOrders>
+@if (orders && orders.length > 0) {
+  <table>
+    <caption>
+      Orders
+    </caption>
+    <tr class="table-header">
+      <td>Id</td>
+      <td>Total Price</td>
+    </tr>
+    @for (order of orders; track order) {
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.totalPrice }}</td>
+      </tr>
+    }
+  </table>
+} @else {
   <p>No Orders found.</p>
-</ng-template>
+}

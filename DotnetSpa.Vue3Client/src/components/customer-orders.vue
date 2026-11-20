@@ -28,24 +28,23 @@
 </template>
 
 <script setup lang="ts">
-import type { Customer } from '@/models/customer'
-import type { Order } from '@/models/order'
+import type { Customer } from '@/models/customer';
+import type { Order } from '@/models/order';
 
 defineProps<{
-  customer: Customer | undefined
-  orders: Order[]
-  loading: boolean
-  hasOrders: boolean
-}>()
+  customer: Customer | undefined;
+  orders: Order[];
+  loading: boolean;
+  hasOrders: boolean;
+}>();
 
 const formatCurrency = (value: number) => {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     minimumFractionDigits: 2,
-  }).format(value)
-}
-
+  }).format(value);
+};
 </script>
 
 <style lang="scss" scoped>

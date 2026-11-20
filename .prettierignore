@@ -1,0 +1,13 @@
+**/node_modules/
+**/dist/
+**/build/
+**/out-tsc/
+**/bin/
+**/obj/
+**/.angular/
+**/.react-router/
+**/.svelte-kit/
+.vs/
+test-results/
+playwright-report/
+**/package-lock.json

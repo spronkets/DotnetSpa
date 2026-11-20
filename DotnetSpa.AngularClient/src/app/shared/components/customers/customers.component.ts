@@ -1,18 +1,18 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import Customer from '../../models/customer';
 
 @Component({
   selector: 'customers',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './customers.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./customers.component.scss'],
 })
 export class CustomersComponent {
   @Input() customers: Customer[] = [];
 
-  @Output() selected: EventEmitter<Customer> = new EventEmitter();
+  readonly selected = output<Customer | undefined>();
 
   private _selectedCustomer?: Customer;
 

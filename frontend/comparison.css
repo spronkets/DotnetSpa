@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  color: #17243b;
+  background: #f3f6fa;
+}
+
+body {
+  margin: 0;
+}
+
+.site-header {
+  background: #17243b;
+  color: white;
+}
+
+.site-header nav,
+.site-main {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+}
+
+.site-header a {
+  color: inherit;
+}
+
+.site-brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-main {
+  padding-block: 1.5rem 3rem;
+}
+
+.site-main h1 {
+  margin: 0 0 1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.dashboard-panel,
+.customer-dialog {
+  background: white;
+  color: inherit;
+  border: 1px solid #cbd6e4;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.dashboard-panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.customer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.customer-list li,
+.customer-dialog footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.customer-list li + li {
+  margin-top: 0.5rem;
+}
+
+.customer-select {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.site-main button,
+.customer-dialog button,
+.customer-dialog input {
+  font: inherit;
+  border: 1px solid #8494ab;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  color: inherit;
+  background: white;
+}
+
+.site-main button:not(:disabled),
+.customer-dialog button:not(:disabled) {
+  cursor: pointer;
+}
+
+.site-main button[aria-pressed='true'],
+.customer-dialog button[type='submit'] {
+  background: #214e93;
+  color: white;
+  border-color: #214e93;
+}
+
+.customer-dialog button.danger,
+.message-error {
+  color: #9c2525;
+}
+
+.site-main :focus-visible,
+.site-header :focus-visible,
+.customer-dialog :focus-visible {
+  outline: 3px solid #1174bb;
+  outline-offset: 3px;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table :is(th, td) {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #dfe5ee;
+}
+
+.customer-dialog {
+  width: min(100% - 2rem, 26rem);
+}
+
+.customer-dialog::backdrop {
+  background: rgb(16 28 45 / 65%);
+}
+
+.customer-dialog form,
+.customer-dialog label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.customer-dialog form {
+  gap: 1rem;
+}
+
+.customer-dialog h2 {
+  margin: 0;
+}
+
+.customer-dialog footer {
+  flex-wrap: wrap;
+}
+
+.customer-dialog footer button:first-child {
+  margin-inline-end: auto;
+}
+
+@media (max-width: 42rem) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
